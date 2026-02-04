@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Huberman Physiological Sigh</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #0f172a; /* 深邃的午夜蓝，有助于专注 */
+            overflow: hidden;
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        /* 核心呼吸球体 */
+        .breath-sphere {
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #38bdf8, #818cf8);
+            border-radius: 50%;
+            filter: blur(15px);
+            box-shadow: 0 0 50px rgba(56, 189, 248, 0.4);
+            transition: all 0.1s ease-out; /* 让收缩更灵敏 */
+        }
+
+        .text-container {
+            margin-top: 100px;
+            text-align: center;
+            height: 60px;
+        }
+
+        .instruction {
+            color: #94a3b8;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            font-weight: 300;
+            transition: opacity 0.5s;
+        }
+
+        .sub-instruction {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        /* 背景装饰微光 */
+        .glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow"></div>
+    <div class="breath-sphere" id="sphere"></div>
+    
+    <div class="text-container">
+        <div class="instruction" id="text">准备开始...</div>
+        <div class="sub-instruction" id="sub-text">Huberman 神经生物学调节法</div>
+    </div>
+
+    <script>
+        const sphere = document.getElementById('sphere');
+        const text = document.getElementById('text');
+        
+        // 生理性叹息的时间线配置（毫秒）
+        const config = [
+            { label: "鼻吸气...", size: 2.2, duration: 1800, easing: "ease-out" }, // 第一次深吸
+            { label: "再追加吸一点!", size: 2.8, duration: 400, easing: "ease-out" },  // 快速补吸
+            { label: "慢慢呼气...", size: 1.0, duration: 4500, easing: "linear" }    // 长呼气
+        ];
+
+        let step = 0;
+
+        function runBreatheCycle() {
+            const current = config[step];
+            
+            // 更新文字
+            text.innerText = current.label;
+            text.style.opacity = 1;
+
+            // 更新球体大小和动画效果
+            sphere.style.transition = `all ${current.duration}ms ${current.easing}`;
+            sphere.style.transform = `scale(${current.size})`;
+            
+            if (step === 2) {
+                sphere.style.filter = "blur(10px)"; // 呼气时变得凝实一些
+                sphere.style.opacity = "0.4";
+            } else {
+                sphere.style.filter = "blur(30px)"; // 吸气时变得轻盈发散
+                sphere.style.opacity = "0.8";
+            }
+
+            // 进入下一步
+            setTimeout(() => {
+                step = (step + 1) % config.length;
+                runBreatheCycle();
+            }, current.duration + 200); // 留一点极短的停顿感
+        }
+
+        // 延迟一秒启动
+        setTimeout(runBreatheCycle, 1000);
+    </script>
+</body>
+</html>
